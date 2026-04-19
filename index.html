@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian Martos — Diseñador Gráfico & Visualizador 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #f5f5f7;
+  --black: #1d1d1f;
+  --gray: #6e6e73;
+  --gray-light: #86868b;
+  --blue: #0066cc;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: #000;
+  color: #f5f5f7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: 44px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+  background: rgba(0,0,0,0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.nav-logo { font-size: 20px; color: #f5f5f7; text-decoration: none; font-weight: 400; letter-spacing: -0.3px; opacity: 0.88; }
+.nav-links { display: flex; list-style: none; position: absolute; left: 50%; transform: translateX(-50%); }
+.nav-links a { font-size: 12px; color: rgba(245,245,247,0.8); text-decoration: none; padding: 0 12px; transition: color 0.2s; white-space: nowrap; }
+.nav-links a:hover { color: #f5f5f7; }
+.nav-cta { font-size: 12px; color: var(--blue); text-decoration: none; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: #000;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 100px 24px 80px;
+  overflow: hidden;
+}
+.hero-eyebrow {
+  font-size: 17px; font-weight: 400; color: #6e6e73;
+  margin-bottom: 12px; opacity: 0;
+  animation: appleIn 1s 0.1s cubic-bezier(0.25,0.1,0.25,1) forwards;
+}
+.hero-headline {
+  font-size: clamp(52px, 9vw, 100px);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.02;
+  background: linear-gradient(180deg, #f5f5f7 55%, #555 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 22px; opacity: 0;
+  animation: appleIn 1s 0.2s cubic-bezier(0.25,0.1,0.25,1) forwards;
+}
+.hero-sub {
+  font-size: clamp(19px, 2.5vw, 28px); font-weight: 400;
+  color: #6e6e73; max-width: 580px; line-height: 1.42;
+  margin-bottom: 40px; opacity: 0;
+  animation: appleIn 1s 0.3s cubic-bezier(0.25,0.1,0.25,1) forwards;
+}
+.hero-btns {
+  display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: appleIn 1s 0.4s cubic-bezier(0.25,0.1,0.25,1) forwards;
+}
+.btn-primary {
+  padding: 12px 26px; background: var(--blue); color: #fff;
+  border-radius: 980px; text-decoration: none; font-size: 17px;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: #0077ed; }
+.btn-link { font-size: 17px; color: var(--blue); text-decoration: none; display: inline-flex; align-items: center; }
+.btn-link::after { content: ' ›'; margin-left: 2px; }
+.btn-link:hover { text-decoration: underline; }
+
+.hero-canvas {
+  margin-top: 64px; width: 100%; max-width: 900px;
+  opacity: 0; animation: appleScale 1.2s 0.5s cubic-bezier(0.25,0.1,0.25,1) forwards;
+}
+.hero-mockup {
+  width: 100%; aspect-ratio: 16/9;
+  background: linear-gradient(145deg, #141416 0%, #1c1c1e 50%, #0f0f11 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-mockup::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 30% 40%, rgba(0,102,204,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 60% at 75% 60%, rgba(100,200,255,0.06) 0%, transparent 50%);
+}
+.mockup-placeholder { position: relative; z-index: 1; text-align: center; }
+.mockup-placeholder p { font-size: 13px; color: rgba(255,255,255,0.2); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+.mockup-placeholder strong { font-size: 32px; font-weight: 700; color: rgba(255,255,255,0.12); letter-spacing: -0.03em; display: block; }
+
+/* DIVIDER */
+hr { border: none; height: 1px; background: rgba(255,255,255,0.1); }
+hr.light { background: rgba(0,0,0,0.1); }
+
+/* SECTIONS */
+.section {
+  padding: 110px 24px;
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center;
+}
+.section.dark { background: #000; }
+.section.charcoal { background: #1d1d1f; }
+.section.light { background: #f5f5f7; }
+
+.section-eyebrow {
+  font-size: 17px; font-weight: 600; color: #6e6e73;
+  margin-bottom: 8px;
+}
+.section.charcoal .section-eyebrow { color: #86868b; }
+.section.light .section-eyebrow { color: var(--blue); }
+
+.section-headline {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700; letter-spacing: -0.025em; line-height: 1.06;
+  color: #f5f5f7; max-width: 900px; margin-bottom: 20px;
+}
+.section.light .section-headline { color: #1d1d1f; }
+
+.section-sub {
+  font-size: clamp(17px, 2vw, 22px);
+  color: #6e6e73; max-width: 560px; line-height: 1.5;
+  margin-bottom: 60px;
+}
+.section.light .section-sub { color: #6e6e73; }
+
+/* ABOUT SPLIT */
+.about-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; width: 100%; max-width: 1100px;
+  text-align: left; margin-top: 20px;
+}
+.about-col { padding: 0 50px; }
+.about-col:first-child { border-right: 1px solid rgba(255,255,255,0.1); padding-left: 0; }
+.about-col:last-child { padding-right: 0; }
+.col-label {
+  font-size: 13px; font-weight: 500; color: #6e6e73;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 24px;
+}
+.about-p { font-size: 19px; line-height: 1.6; color: #f5f5f7; letter-spacing: -0.01em; margin-bottom: 18px; }
+.about-p span { color: #6e6e73; }
+
+/* CARDS */
+.cards-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 8px; width: 100%; max-width: 1100px;
+}
+.card {
+  background: #1d1d1f; border-radius: 20px;
+  padding: 48px 40px; text-align: left;
+  transition: transform 0.35s cubic-bezier(0.25,0.1,0.25,1);
+  position: relative; overflow: hidden;
+}
+.section.light .card { background: #fff; border: 1px solid rgba(0,0,0,0.06); }
+.card:hover { transform: scale(1.015); }
+.card-icon {
+  width: 54px; height: 54px; border-radius: 14px;
+  margin-bottom: 22px; display: flex; align-items: center; justify-content: center;
+}
+.icon-blue { background: rgba(0,102,204,0.18); }
+.icon-purple { background: rgba(140,60,220,0.18); }
+.icon-teal { background: rgba(0,180,180,0.18); }
+.icon-orange { background: rgba(255,120,0,0.15); }
+.card h3 { font-size: 24px; font-weight: 600; color: #f5f5f7; letter-spacing: -0.02em; margin-bottom: 12px; line-height: 1.2; }
+.section.light .card h3 { color: #1d1d1f; }
+.card p { font-size: 15px; color: #86868b; line-height: 1.55; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
+.pill { font-size: 12px; color: #86868b; background: rgba(255,255,255,0.06); border-radius: 980px; padding: 4px 13px; }
+.section.light .pill { background: rgba(0,0,0,0.06); }
+
+/* TIMELINE */
+.timeline { width: 100%; max-width: 720px; text-align: left; }
+.tl-item {
+  display: grid; grid-template-columns: 130px 1fr;
+  gap: 48px; padding: 44px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.tl-item:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+.tl-date { font-size: 14px; color: #6e6e73; padding-top: 4px; line-height: 1.5; }
+.tl-role { font-size: 22px; font-weight: 600; color: #f5f5f7; letter-spacing: -0.02em; margin-bottom: 5px; line-height: 1.2; }
+.tl-company { font-size: 17px; color: var(--blue); margin-bottom: 16px; }
+.tl-points { color: #86868b; font-size: 15px; line-height: 1.65; }
+.tl-points li { list-style: none; padding-left: 16px; position: relative; margin-bottom: 7px; }
+.tl-points li::before { content: '·'; position: absolute; left: 0; color: #6e6e73; }
+
+/* BENTO */
+.bento {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; width: 100%; max-width: 1100px;
+}
+.bento-card {
+  border-radius: 20px; overflow: hidden; position: relative;
+  cursor: pointer; aspect-ratio: 1;
+  transition: transform 0.4s cubic-bezier(0.25,0.1,0.25,1);
+}
+.bento-card:hover { transform: scale(1.02); }
+.bento-card.wide { grid-column: span 2; aspect-ratio: 2/1; }
+.bento-bg { position: absolute; inset: 0; transition: transform 0.6s cubic-bezier(0.25,0.1,0.25,1); }
+.bento-card:hover .bento-bg { transform: scale(1.04); }
+.b1 { background: linear-gradient(145deg, #0a1628 0%, #0d2145 55%, #061020 100%); }
+.b2 { background: linear-gradient(145deg, #1a0a28 0%, #2d1245 55%, #100620 100%); }
+.b3 { background: linear-gradient(145deg, #0a1a14 0%, #0d2d20 55%, #061008 100%); }
+.b4 { background: linear-gradient(145deg, #1a100a 0%, #2d1e0d 55%, #100800 100%); }
+.b5 { background: linear-gradient(145deg, #0f0f1a 0%, #1a1a2d 55%, #080810 100%); }
+.bento-shape { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.45; transition: opacity 0.4s; }
+.bento-card:hover .bento-shape { opacity: 0.8; }
+.bento-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 28px;
+  background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 100%);
+}
+.bento-cat { font-size: 12px; font-weight: 500; color: var(--blue); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 5px; }
+.bento-title { font-size: 20px; font-weight: 600; color: #f5f5f7; letter-spacing: -0.02em; line-height: 1.2; }
+
+/* EDU */
+.edu-list { width: 100%; max-width: 720px; text-align: left; }
+.edu-item {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: baseline; gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+.edu-item:first-child { border-top: 1px solid rgba(0,0,0,0.1); }
+.edu-school { font-size: 13px; color: #86868b; margin-bottom: 4px; }
+.edu-degree { font-size: 20px; font-weight: 500; color: #1d1d1f; letter-spacing: -0.015em; }
+.edu-year { font-size: 14px; color: #86868b; white-space: nowrap; }
+
+/* BLOG */
+.blog-list { width: 100%; max-width: 700px; text-align: left; }
+.blog-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  text-decoration: none; gap: 24px;
+  transition: opacity 0.2s;
+}
+.blog-row:first-child { border-top: 1px solid rgba(0,0,0,0.1); }
+.blog-row:hover { opacity: 0.65; }
+.blog-title { font-size: 18px; font-weight: 500; color: #1d1d1f; letter-spacing: -0.01em; margin-bottom: 4px; line-height: 1.3; }
+.blog-meta { font-size: 13px; color: #86868b; }
+.blog-arrow { font-size: 22px; color: #6e6e73; flex-shrink: 0; }
+
+/* CONTACT */
+.contact-links { width: 100%; max-width: 500px; text-align: left; }
+.contact-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-decoration: none; transition: opacity 0.2s;
+}
+.contact-row:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
+.contact-row:hover { opacity: 0.65; }
+.contact-label { font-size: 17px; color: #f5f5f7; }
+.contact-value { font-size: 17px; color: var(--blue); }
+
+.apple-form {
+  width: 100%; max-width: 500px;
+  display: flex; flex-direction: column; gap: 10px; margin-top: 48px;
+}
+.apple-input {
+  background: #1d1d1f; border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px; padding: 16px 20px; font-size: 17px;
+  color: #f5f5f7; font-family: var(--font); outline: none; resize: none;
+  transition: border-color 0.2s;
+}
+.apple-input::placeholder { color: #6e6e73; }
+.apple-input:focus { border-color: var(--blue); }
+.apple-submit {
+  padding: 16px 36px; background: var(--blue); color: #fff;
+  border: none; border-radius: 980px; font-size: 17px;
+  font-family: var(--font); cursor: pointer; transition: background 0.2s;
+  align-self: center; margin-top: 8px; letter-spacing: -0.01em;
+}
+.apple-submit:hover { background: #0077ed; }
+
+/* FOOTER */
+footer { background: #1d1d1f; padding: 36px 24px; }
+.footer-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+footer p { font-size: 13px; color: #6e6e73; }
+footer a { color: var(--blue); text-decoration: none; }
+
+/* ANIMATIONS */
+@keyframes appleIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes appleScale {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.85s cubic-bezier(0.25,0.1,0.25,1), transform 0.85s cubic-bezier(0.25,0.1,0.25,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .about-split { grid-template-columns: 1fr; }
+  .about-col { padding: 0 !important; border-right: none !important; }
+  .about-col:last-child { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 36px !important; margin-top: 36px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .bento-card.wide { grid-column: span 2; }
+  .tl-item { grid-template-columns: 1fr; gap: 8px; }
+  .edu-item { grid-template-columns: 1fr; gap: 4px; }
+  .edu-year { text-align: left; }
+}
+@media (max-width: 600px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento-card.wide { grid-column: span 1; aspect-ratio: 1; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#inicio" class="nav-logo">CM</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="mailto:Christianmato19@gmail.com" class="nav-cta">Contactar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-eyebrow">Diseñador Gráfico · Visualizador 3D · ArchViz</div>
+  <h1 class="hero-headline">Christian Martos.</h1>
+  <p class="hero-sub">Precisión técnica y creatividad visual. Especialista en identidad de marca, renders fotorrealistas y producción multimedia de impacto global.</p>
+  <div class="hero-btns">
+    <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+    <a href="#sobre" class="btn-link">Sobre mí</a>
+  </div>
+  <div class="hero-canvas">
+    <div class="hero-mockup">
+      <div class="mockup-placeholder">
+        <p>Tus mejores proyectos</p>
+        <strong>Aquí</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- SOBRE MÍ -->
+<section class="section dark reveal" id="sobre">
+  <div class="section-eyebrow">Sobre mí</div>
+  <h2 class="section-headline">Donde la técnica<br>encuentra el diseño.</h2>
+  <p class="section-sub">Formación avanzada en ArchViz y delineación técnica. Experiencia real en empresa con presencia global.</p>
+  <div class="about-split">
+    <div class="about-col reveal">
+      <div class="col-label">Perfil</div>
+      <p class="about-p">Diseñador gráfico y visualizador 3D con formación avanzada en <span>Visualización Arquitectónica (ArchViz)</span> y Delineación Técnica.</p>
+      <p class="about-p">Especialista en fusionar la <span>precisión técnica</span> con estrategias de marketing para crear experiencias visuales de alto impacto.</p>
+      <p class="about-p">Experiencia en rebranding, <span>producción fotorrealista</span> (renders 3D) y contenido audiovisual orientado a resultados comerciales.</p>
+    </div>
+    <div class="about-col reveal">
+      <div class="col-label">Idiomas</div>
+      <p class="about-p">Español <span>· Nativo</span></p>
+      <p class="about-p">Catalán <span>· Nivel alto</span></p>
+      <p class="about-p">Inglés <span>· Nivel básico</span></p>
+      <div style="margin-top:36px;">
+        <div class="col-label">Ubicación</div>
+        <p class="about-p">Sabadell, Barcelona <span>· Proyectos remotos y presenciales</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- HERRAMIENTAS -->
+<section class="section charcoal reveal" style="padding-bottom:110px;">
+  <div class="section-eyebrow">Herramientas</div>
+  <h2 class="section-headline">El kit completo.</h2>
+  <div class="cards-grid reveal">
+    <div class="card">
+      <div class="card-icon icon-blue">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="4" width="20" height="20" rx="3" stroke="#0066cc" stroke-width="1.5"/><rect x="9" y="9" width="10" height="10" rx="2" fill="rgba(0,102,204,0.35)"/></svg>
+      </div>
+      <h3>3D & ArchViz</h3>
+      <p>Renders fotorrealistas, vídeos cinemáticos de montaje y visualización arquitectónica de alto impacto.</p>
+      <div class="pills"><span class="pill">3DS MAX</span><span class="pill">V-Ray</span><span class="pill">ArchViz</span><span class="pill">Vídeo cinemático</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-purple">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" stroke="#8c3cdc" stroke-width="1.5"/><path d="M10 14h8M14 10v8" stroke="#8c3cdc" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <h3>Adobe Creative</h3>
+      <p>Suite completa para identidad visual, editorial, motion graphics y experiencias digitales.</p>
+      <div class="pills"><span class="pill">Photoshop</span><span class="pill">Illustrator</span><span class="pill">InDesign</span><span class="pill">After Effects</span><span class="pill">XD</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-teal">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M6 22L14 6l8 16" stroke="#00b4b4" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 17h10" stroke="#00b4b4" stroke-width="1.5"/></svg>
+      </div>
+      <h3>IA Generativa</h3>
+      <p>Dominio de las herramientas de IA más avanzadas para acelerar y potenciar el proceso creativo.</p>
+      <div class="pills"><span class="pill">Midjourney</span><span class="pill">Stable Diffusion</span><span class="pill">Veo 3.1</span><span class="pill">Google Ultra</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-orange">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="16" width="5" height="8" rx="1.5" fill="rgba(255,120,0,0.45)"/><rect x="11" y="10" width="5" height="14" rx="1.5" fill="rgba(255,120,0,0.55)"/><rect x="18" y="6" width="5" height="18" rx="1.5" fill="rgba(255,120,0,0.65)"/></svg>
+      </div>
+      <h3>Marketing & Estrategia</h3>
+      <p>Gestión de identidad de marca global, catálogos técnicos, fichas de producto y campañas publicitarias.</p>
+      <div class="pills"><span class="pill">Rebranding</span><span class="pill">AutoCAD</span><span class="pill">Canva Enterprise</span><span class="pill">Copilot</span></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- EXPERIENCIA -->
+<section class="section charcoal reveal" id="experiencia" style="align-items:flex-start; max-width:720px; margin:0 auto; padding:110px 24px;">
+  <div class="section-eyebrow" style="text-align:left; align-self:flex-start;">Experiencia</div>
+  <h2 class="section-headline" style="text-align:left; font-size:clamp(36px,5vw,64px);">Trayectoria.</h2>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-date">Nov. 2023<br>Actualidad</div>
+      <div>
+        <div class="tl-role">Marketing Department</div>
+        <div class="tl-company">KLEIN – Sliding Door Systems</div>
+        <ul class="tl-points">
+          <li>Desarrollo y gestión de la identidad visual para mejorar el posicionamiento global de la marca.</li>
+          <li>Creación de contenido gráfico y técnico avanzado para campañas publicitarias y promoción de producto.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Sept. 2021<br>Dic. 2023</div>
+      <div>
+        <div class="tl-role">Product Department</div>
+        <div class="tl-company">KLEIN – Sliding Door Systems</div>
+        <ul class="tl-points">
+          <li>Producción de contenido fotorrealista en 3D y vídeos cinemáticos de montaje.</li>
+          <li>Diseño de catálogos, fichas técnicas y documentación compleja, asegurando la coherencia entre técnica y diseño.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Sept. 2019<br>Nov. 2021</div>
+      <div>
+        <div class="tl-role">Encargado de sala</div>
+        <div class="tl-company">El Punto</div>
+        <ul class="tl-points"><li>Gestión de sala, equipo y coordinación de eventos en entorno de alta demanda.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- PROYECTOS -->
+<section class="section dark reveal" id="proyectos">
+  <div class="section-eyebrow">Proyectos</div>
+  <h2 class="section-headline">Trabajos seleccionados.</h2>
+  <p class="section-sub">Branding, visualización 3D, editorial y motion. Tus mejores piezas van aquí.</p>
+  <div class="bento reveal">
+    <div class="bento-card wide">
+      <div class="bento-bg b1"></div>
+      <div class="bento-shape">
+        <svg width="220" height="110" viewBox="0 0 220 110" fill="none">
+          <rect x="10" y="10" width="200" height="90" stroke="rgba(0,102,200,0.45)" stroke-width="1"/>
+          <rect x="30" y="25" width="160" height="60" stroke="rgba(0,102,200,0.25)" stroke-width="1"/>
+          <line x1="10" y1="10" x2="210" y2="100" stroke="rgba(0,102,200,0.12)" stroke-width="1"/>
+          <line x1="210" y1="10" x2="10" y2="100" stroke="rgba(0,102,200,0.12)" stroke-width="1"/>
+          <circle cx="110" cy="55" r="22" fill="rgba(0,102,200,0.12)" stroke="rgba(0,102,200,0.35)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="bento-info">
+        <div class="bento-cat">Branding · KLEIN</div>
+        <div class="bento-title">Identidad visual global de marca</div>
+      </div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-bg b2"></div>
+      <div class="bento-shape">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <polygon points="45,10 80,70 10,70" stroke="rgba(180,80,220,0.55)" stroke-width="1" fill="rgba(180,80,220,0.08)"/>
+          <polygon points="45,24 70,66 20,66" stroke="rgba(180,80,220,0.3)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+      <div class="bento-info">
+        <div class="bento-cat">3D / ArchViz</div>
+        <div class="bento-title">Renders fotorrealistas</div>
+      </div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-bg b3"></div>
+      <div class="bento-shape">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <circle cx="45" cy="45" r="32" stroke="rgba(60,200,100,0.45)" stroke-width="1"/>
+          <circle cx="45" cy="45" r="18" stroke="rgba(60,200,100,0.3)" stroke-width="1"/>
+          <circle cx="45" cy="45" r="6" fill="rgba(60,200,100,0.25)"/>
+        </svg>
+      </div>
+      <div class="bento-info">
+        <div class="bento-cat">Editorial</div>
+        <div class="bento-title">Catálogos técnicos</div>
+      </div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-bg b4"></div>
+      <div class="bento-shape">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <circle cx="45" cy="45" r="32" stroke="rgba(220,160,50,0.35)" stroke-width="1"/>
+          <path d="M34 34L60 45L34 56Z" fill="rgba(220,160,50,0.22)" stroke="rgba(220,160,50,0.5)" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="bento-info">
+        <div class="bento-cat">Motion</div>
+        <div class="bento-title">Vídeos cinemáticos</div>
+      </div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-bg b5"></div>
+      <div class="bento-shape">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <rect x="18" y="18" width="54" height="54" rx="8" stroke="rgba(150,150,220,0.4)" stroke-width="1"/>
+          <rect x="30" y="30" width="30" height="30" rx="4" stroke="rgba(150,150,220,0.3)" stroke-width="1" transform="rotate(45 45 45)"/>
+        </svg>
+      </div>
+      <div class="bento-info">
+        <div class="bento-cat">IA + Diseño</div>
+        <div class="bento-title">Campañas con IA generativa</div>
+      </div>
+    </div>
+  </div>
+  <a href="#contacto" class="btn-link" style="margin-top:48px;">¿Tienes un proyecto? Hablamos</a>
+</section>
+
+<hr class="light">
+
+<!-- FORMACIÓN -->
+<section class="section light reveal" id="formacion">
+  <div class="section-eyebrow">Formación</div>
+  <h2 class="section-headline">Base académica.</h2>
+  <div class="edu-list reveal">
+    <div class="edu-item">
+      <div><div class="edu-school">Universitat Oberta de Catalunya</div><div class="edu-degree">Grado Diseño y Creación Digital</div></div>
+      <div class="edu-year">2024 – Actualidad</div>
+    </div>
+    <div class="edu-item">
+      <div><div class="edu-school">The Factory School</div><div class="edu-degree">Máster Visualización Arquitectónica</div></div>
+      <div class="edu-year">2022 – 2023</div>
+    </div>
+    <div class="edu-item">
+      <div><div class="edu-school">La Salle BCN</div><div class="edu-degree">FP Superior · Proyectos de Edificación</div></div>
+      <div class="edu-year">2019 – 2021</div>
+    </div>
+    <div class="edu-item">
+      <div><div class="edu-school">RAMAR FP</div><div class="edu-degree">FP Grado Medio · CFGM</div></div>
+      <div class="edu-year">2016 – 2017</div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- CONTACTO -->
+<section class="section dark reveal" id="contacto">
+  <div class="section-eyebrow">Contacto</div>
+  <h2 class="section-headline">¿Trabajamos juntos?</h2>
+  <p class="section-sub">Disponible para proyectos de identidad visual, 3D, dirección creativa y multimedia. Respondo en menos de 48 h.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:Christianmato19@gmail.com" class="contact-row">
+      <span class="contact-label">Email</span>
+      <span class="contact-value">Christianmato19@gmail.com ›</span>
+    </a>
+    <a href="tel:672154791" class="contact-row">
+      <span class="contact-label">Teléfono</span>
+      <span class="contact-value">672 15 47 91 ›</span>
+    </a>
+    <a href="https://linkedin.com/in/christianmartos" target="_blank" class="contact-row">
+      <span class="contact-label">LinkedIn</span>
+      <span class="contact-value">Christian Martos Torrubia ›</span>
+    </a>
+    <a href="#" class="contact-row">
+      <span class="contact-label">Behance</span>
+      <span class="contact-value">Añade tu enlace ›</span>
+    </a>
+  </div>
+  <form class="apple-form reveal" onsubmit="handleSubmit(event)">
+    <input type="text" class="apple-input" placeholder="Tu nombre" />
+    <input type="email" class="apple-input" placeholder="Tu email" />
+    <input type="text" class="apple-input" placeholder="Tipo de proyecto" />
+    <textarea class="apple-input" rows="4" placeholder="Cuéntame más sobre tu proyecto..."></textarea>
+    <button type="submit" class="apple-submit">Enviar mensaje</button>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p>Copyright © 2025 <a href="#">Christian Martos</a>. Todos los derechos reservados.</p>
+    <p>Sabadell, Barcelona · <a href="mailto:Christianmato19@gmail.com">Christianmato19@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 55);
+    });
+  }, { threshold: 0.06 });
+  reveals.forEach(el => observer.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.apple-submit');
+    btn.textContent = 'Enviado ✓';
+    btn.style.background = '#34c759';
+    setTimeout(() => { btn.textContent = 'Enviar mensaje'; btn.style.background = ''; }, 3000);
+  }
+</script>
+</body>
+</html>
